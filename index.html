@@ -29,7 +29,15 @@
  .badge.open{background:#14532d;color:#bbf7d0}.badge.closed{background:#5f1d1d;color:#fecaca}.badge.short{background:#5f4a1d;color:#fde68a}
  .memo{font-size:12.5px;color:#c9d9ef;line-height:1.7;margin-top:3px}
  .back{font-size:12.5px;color:#ffd9a0;line-height:1.7;margin-top:3px}
- .grid{font-size:11px;color:#8fa8c8;margin-top:5px;letter-spacing:.5px}
+ .cells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+ .cell{border-radius:9px;padding:6px 2px 7px;text-align:center;border:1.5px solid #35507a;background:#1d3049}
+ .cell .d{font-size:10.5px;color:#c9d9ef;display:block;margin-bottom:2px}
+ .cell .s{font-size:13.5px;font-weight:800;display:block}
+ .cell.open{border-color:#2fbf71;background:rgba(20,83,45,.45)} .cell.open .s{color:#4ade80}
+ .cell.closed{border-color:#e5534b;background:rgba(95,29,29,.45)} .cell.closed .s{color:#ff7b72}
+ .cell.short{border-color:#d9a441;background:rgba(95,74,29,.45)} .cell.short .s{color:#fde68a}
+ .cell.unk .s{color:#8fa8c8}
+ .cell.sel{box-shadow:0 0 0 2px #fff inset}
  .updated{font-size:12px;color:#7e93b5;margin-top:12px;text-align:right}
 </style>
 </head>
@@ -40,9 +48,9 @@
 <div class="dates" id="dates"></div>
 <div class="summary" id="summary"></div>
 <div id="list"></div>
-<div class="updated">最終更新：2026/12/25 22:06</div>
+<div class="updated">最終更新：2026/12/26 18:06</div>
 <script>
-var STORES = [{"genre": "キャバ", "name": "キンクイ", "hasInfo": true, "memo": "12/31〜1/4休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "キャバ", "name": "ヴェルージュ", "hasInfo": true, "memo": "12/31〜1/4休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "キャバ", "name": "アジアン", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "キャバ", "name": "ナウ", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "キャバ", "name": "オット", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "キャバ", "name": "ディアレスト", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "フォーティー", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アマテラス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "リアリス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アオイ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "華灯", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アール", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ロキ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ソロモン", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ゲスト", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "オレンジテラス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "エディション", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ヴィクシー", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ジェントル", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "バシュロン", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ウェーブ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "リオ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アネラ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ベネ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ポセ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "ガルバ", "name": "ロザリー", "hasInfo": true, "memo": "30日まで営業、31日〜4日休み、5日から通常営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "ガルバ", "name": "KUKURI姫", "hasInfo": true, "memo": "年末年始も休まず営業。※1月の店休日：10・17・24・31日、連休：18〜20日", "back": "お正月期間（12/31〜1/3）は小計50%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "ファントム", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "レオン", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "シャイン", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "PABLO", "hasInfo": true, "memo": "年末年始は休まず営業。1/3まで最終受付を深夜1時まで延長", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "エイジレス", "hasInfo": true, "memo": "12/31〜1/4休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "セク", "name": "スロウ", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "セク", "name": "アルセーヌ", "hasInfo": true, "memo": "年末年始休み無し", "back": "", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "ラックス", "hasInfo": true, "memo": "年末年始休み無し", "back": "年末料金（12/26〜1/3）：40分10,000円〜、バックは小計30%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "ヌーン5", "hasInfo": true, "memo": "年末年始休み無し", "back": "年末料金（12/26〜1/3）：40分10,000円〜、バックは小計30%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "レスター", "hasInfo": true, "memo": "", "back": "料金（12/25より）：20時前 9,000／20時から 11,000／23時から 14,000", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "セク", "name": "宝石箱", "hasInfo": true, "memo": "12/31〜1/2店休、それ以外は営業（夜の部）", "back": "料金（12/14〜12/30）：17時〜 8,000〜10,000／20時〜 10,000／23時〜 13,000 or 14,000。※年末年始料金は1/11までを目処、何日までかは1月に報告あり", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "営業", "営業", "営業"]}, {"genre": "ヌキ", "name": "SOPHIA", "hasInfo": true, "memo": "12/30まで通常営業、12/31・1/1休業、1/2から通常営業", "back": "料金：年末年始料金＋1,000円（12/19〜1/5）", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "営業", "営業", "営業", "営業"]}];
+var STORES = [{"genre": "キャバ", "name": "キンクイ", "hasInfo": true, "memo": "12/31〜1/4休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "キャバ", "name": "ヴェルージュ", "hasInfo": true, "memo": "27日営業、30日まで。年始は1/6からスタート", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "休み"]}, {"genre": "キャバ", "name": "アジアン", "hasInfo": true, "memo": "27日休み、30日まで営業、新年は5日から", "back": "", "st": ["休み", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "キャバ", "name": "ナウ", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "キャバ", "name": "オット", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "キャバ", "name": "ディアレスト", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "フォーティー", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アマテラス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "リアリス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アオイ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "華灯", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アール", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ロキ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ソロモン", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ゲスト", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "オレンジテラス", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "エディション", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ヴィクシー", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ジェントル", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "バシュロン", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ウェーブ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "リオ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "アネラ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ベネ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "キャバ", "name": "ポセ", "hasInfo": false, "memo": "", "back": "", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "ガルバ", "name": "ロザリー", "hasInfo": true, "memo": "30日まで営業、31日〜4日休み、5日から通常営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "ガルバ", "name": "KUKURI姫", "hasInfo": true, "memo": "年末年始も休まず営業。※1月の店休日：10・17・24・31日、連休：18〜20日", "back": "お正月期間（12/31〜1/3）は小計50%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "ファントム", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "レオン", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "シャイン", "hasInfo": true, "memo": "年末年始は休まず営業", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "PABLO", "hasInfo": true, "memo": "年末年始は休まず営業。1/3まで最終受付を深夜1時まで延長", "back": "料金：サービスチャージ＋5%（1/10まで）", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "ガルバ", "name": "エイジレス", "hasInfo": true, "memo": "12/31〜1/4休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "休み", "営業"]}, {"genre": "セク", "name": "スロウ", "hasInfo": true, "memo": "12/31〜1/3休み、それ以外は営業", "back": "", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "休み", "営業", "営業"]}, {"genre": "セク", "name": "アルセーヌ", "hasInfo": true, "memo": "年末年始休み無し", "back": "", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "ラックス", "hasInfo": true, "memo": "年末年始休み無し", "back": "年末料金（12/26〜1/3）：40分10,000円〜、バックは小計30%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "ヌーン5", "hasInfo": true, "memo": "年末年始休み無し", "back": "年末料金（12/26〜1/3）：40分10,000円〜、バックは小計30%のみ", "st": ["営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業", "営業"]}, {"genre": "セク", "name": "レスター", "hasInfo": true, "memo": "", "back": "料金（12/25より）：20時前 9,000／20時から 11,000／23時から 14,000", "st": ["未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定", "未定"]}, {"genre": "セク", "name": "宝石箱", "hasInfo": true, "memo": "12/31〜1/2店休、それ以外は営業（夜の部）", "back": "料金（12/14〜12/30）：17時〜 8,000〜10,000／20時〜 10,000／23時〜 13,000 or 14,000。※年末年始料金は1/11までを目処、何日までかは1月に報告あり", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "休み", "営業", "営業", "営業"]}, {"genre": "ヌキ", "name": "SOPHIA", "hasInfo": true, "memo": "12/30まで通常営業、12/31・1/1休業、1/2から通常営業", "back": "料金：年末年始料金＋1,000円（12/19〜1/5）", "st": ["営業", "営業", "営業", "営業", "休み", "休み", "営業", "営業", "営業", "営業"]}];
 var DATES = ["12/27(日)","12/28(月)","12/29(火)","12/30(水)","12/31(木)","1/1(金)","1/2(土)","1/3(日)","1/4(月)","1/5(火)"];
 var GENRES = ["キャバ","ガルバ","セク","ヌキ","その他"];
 var genre = "キャバ";
@@ -51,21 +59,27 @@ function todayIdx(){
   var keys = ["12/27","12/28","12/29","12/30","12/31","1/1","1/2","1/3","1/4","1/5"];
   var i = keys.indexOf(key); return i < 0 ? 0 : i;
 }
-var day = todayIdx();
+var day = -1;
 var tabs = document.getElementById("tabs");
 GENRES.forEach(function(g){
-  var b = document.createElement("button"); b.textContent = g;
+  var b = document.createElement("button");
+  var cnt = STORES.filter(function(s){ return s.genre === g && s.hasInfo; }).length;
+  b.textContent = g + " " + cnt;
   if (g === genre) b.classList.add("active");
   b.addEventListener("click", function(){ genre = g; tabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("active", x===b);}); render(); });
   tabs.appendChild(b);
 });
 var datesEl = document.getElementById("dates");
+var allBtn = document.createElement("button");
+allBtn.innerHTML = "全日程<br>一覧";
+allBtn.classList.add("active");
+allBtn.addEventListener("click", function(){ day = -1; datesEl.querySelectorAll("button").forEach(function(x){x.classList.remove("active");}); allBtn.classList.add("active"); render(); });
+datesEl.appendChild(allBtn);
 DATES.forEach(function(d, i){
   var b = document.createElement("button");
   b.innerHTML = d.replace("(","<br>(");
-  if (i === day) b.classList.add("active");
   if (i === todayIdx()) b.classList.add("today");
-  b.addEventListener("click", function(){ day = i; datesEl.querySelectorAll("button").forEach(function(x,j){x.classList.toggle("active", j===i);}); render(); });
+  b.addEventListener("click", function(){ day = i; datesEl.querySelectorAll("button").forEach(function(x){x.classList.remove("active");}); b.classList.add("active"); render(); });
   datesEl.appendChild(b);
 });
 function badge(st){
@@ -74,18 +88,38 @@ function badge(st){
   if (st === "時短") return '<span class="badge short">時短</span>';
   return '<span class="badge">未定</span>';
 }
+function cellCls(st){
+  if (st === "営業") return "open";
+  if (st === "休み") return "closed";
+  if (st === "時短") return "short";
+  return "unk";
+}
+function cellLabel(st){
+  if (st === "営業") return "営業";
+  if (st === "休み") return "休み";
+  if (st === "時短") return "時短";
+  return "未定";
+}
 function render(){
   var rows = STORES.filter(function(s){ return s.genre === genre; });
-  var open = rows.filter(function(s){ return s.st[day] === "営業"; }).length;
-  var closed = rows.filter(function(s){ return s.st[day] === "休み"; }).length;
-  document.getElementById("summary").textContent = DATES[day] + "：" + genre + " " + rows.length + "店 ／ 営業 " + open + "店・休み " + closed + "店";
+  var info = rows.filter(function(s){ return s.hasInfo; }).length;
+  if (day < 0) {
+    document.getElementById("summary").textContent = genre + "：情報あり " + info + "店／全" + rows.length + "店";
+  } else {
+    var open = rows.filter(function(s){ return s.st[day] === "営業"; }).length;
+    var closed = rows.filter(function(s){ return s.st[day] === "休み"; }).length;
+    document.getElementById("summary").textContent = DATES[day] + "：" + genre + " " + rows.length + "店 ／ 営業 " + open + "店・休み " + closed + "店";
+  }
   var h = "";
   rows.forEach(function(s){
     h += '<div class="store' + (s.hasInfo ? "" : " noinfo") + '"><div class="sname">' + s.name + '</div>'
-      + '<div class="badges">' + badge(s.st[day]) + (s.hasInfo ? "" : '<span class="badge">まだ情報なし</span>') + '</div>'
-      + (s.memo ? '<div class="memo">' + s.memo + '</div>' : '')
+      + (s.hasInfo ? "" : '<div class="badges"><span class="badge">まだ情報なし</span></div>')
+      + '<div class="cells">' + s.st.map(function(x,i){
+          return '<div class="cell ' + cellCls(x) + (i===day ? " sel" : "") + '"><span class="d">' + DATES[i] + '</span><span class="s">' + cellLabel(x) + '</span></div>';
+        }).join("") + '</div>'
+      + (s.memo ? '<div class="memo">営業日メモ：' + s.memo + '</div>' : '')
       + (s.back ? '<div class="back">バックの変更：' + s.back + '</div>' : '')
-      + '<div class="grid">' + s.st.map(function(x,i){ return (i===day ? "【" : "") + DATES[i].split("(")[0] + " " + x + (i===day ? "】" : ""); }).join(" ／ ") + '</div></div>';
+      + '</div>';
   });
   document.getElementById("list").innerHTML = h || '<div class="memo">このジャンルの店舗はありません</div>';
 }
